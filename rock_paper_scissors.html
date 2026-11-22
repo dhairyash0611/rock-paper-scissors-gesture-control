@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rock Paper Scissors</title>
+<style>
+  body { font-family: Arial, sans-serif; background:#1b1f3b; color:#fff; text-align:center; margin:0; padding:20px; }
+  h1 { margin-bottom:4px; }
+  .choices { margin:24px 0; }
+  .choices button { font-size:60px; width:120px; height:120px; margin:8px; border:0; border-radius:50%;
+                    background:#fff; cursor:pointer; transition:transform .15s; }
+  .choices button:hover { transform:scale(1.15); }
+  .choices span { display:block; font-size:16px; margin-top:-4px; }
+  .arena { display:flex; justify-content:center; gap:40px; font-size:70px; margin:20px 0; }
+  .arena div small { display:block; font-size:16px; color:#aaa; }
+  #result { font-size:30px; font-weight:bold; min-height:40px; }
+  #score { font-size:22px; color:#f1c40f; margin:14px; }
+  .reset { font-size:16px; padding:10px 22px; border:0; border-radius:8px; background:#e67e22; cursor:pointer; }
+</style>
+</head>
+<body>
+  <h1>Rock Paper Scissors</h1>
+  <p>Choose your move:</p>
+
+  <div class="choices">
+    <button onclick="play('Rock')">✊</button>
+    <button onclick="play('Paper')">✋</button>
+    <button onclick="play('Scissors')">✌️</button>
+  </div>
+
+  <div class="arena">
+    <div><span id="you">❔</span><small>You</small></div>
+    <div><span id="comp">❔</span><small>Computer</small></div>
+  </div>
+
+  <div id="result">Make your move!</div>
+  <div id="score">You 0 | Computer 0 | Draw 0</div>
+  <button class="reset" onclick="resetGame()">Reset Score</button>
+
+<script>
+const icons = { Rock: '✊', Paper: '✋', Scissors: '✌️' };
+const beats = { Rock: 'Scissors', Paper: 'Rock', Scissors: 'Paper' };
+let score = { you: 0, comp: 0, draw: 0 };
+
+function play(player) {
+  const options = Object.keys(icons);
+  const comp = options[Math.floor(Math.random() * 3)];
+  const resultEl = document.getElementById('result');
+
+  document.getElementById('you').textContent = icons[player];
+  document.getElementById('comp').textContent = icons[comp];
+
+  if (player === comp) {
+    score.draw++;
+    resultEl.textContent = "It's a Draw!";
+    resultEl.style.color = '#f1c40f';
+  } else if (beats[player] === comp) {
+    score.you++;
+    resultEl.textContent = 'You Win! 🎉';
+    resultEl.style.color = '#2ecc71';
+  } else {
+    score.comp++;
+    resultEl.textContent = 'Computer Wins! 🤖';
+    resultEl.style.color = '#ff6b6b';
+  }
+  updateScore();
+}
+
+function updateScore() {
+  document.getElementById('score').textContent =
+    `You ${score.you} | Computer ${score.comp} | Draw ${score.draw}`;
+}
+
+function resetGame() {
+  score = { you: 0, comp: 0, draw: 0 };
+  updateScore();
+  document.getElementById('you').textContent = '❔';
+  document.getElementById('comp').textContent = '❔';
+  const r = document.getElementById('result');
+  r.textContent = 'Make your move!';
+  r.style.color = '#fff';
+}
+</script>
+</body>
+</html>
